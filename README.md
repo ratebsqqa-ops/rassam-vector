@@ -3,8 +3,9 @@
 تطبيق أندرويد خفيف ومجاني لتصميم الفيكتور بواجهة عربية (RTL) مخصصة للمس، مع تصدير ملفات **`.ai` متوافقة مع Adobe Illustrator**، بالإضافة إلى **`.svg`** و **`.pdf`** و **`.png`**.
 
 ## تحميل التطبيق مباشرة على Android
-قم بتحميل آخر نسخة من صفحة **[Releases](https://github.com/ratebsqqa-ops/rassam-vector/releases/latest)** أو عبر رابط التحميل المباشر:
-- **[تحميل RassamVector.apk (v1.0.0)](https://github.com/ratebsqqa-ops/rassam-vector/releases/download/v1.0.0/RassamVector.apk)**
+اضغط على الرابط التالي من متصفح هاتفك الأندرويد للتحميل المباشر:
+- **[تحميل RassamVector.apk (v1.0.0) مباشرة](https://raw.githubusercontent.com/ratebsqqa-ops/rassam-vector/main/releases/RassamVector.apk)**
+- **[صفحة الإصدار على GitHub](https://github.com/ratebsqqa-ops/rassam-vector/releases/latest)**
 
 ### طريقة التثبيت على هاتف أندرويد:
 1. افتح الرابط على الهاتف واضغط **تحميل**.
