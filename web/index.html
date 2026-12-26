@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#141416" />
+  <title>رَسّام فيكتور — محرر تصميم احترافي</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f2537'/%3E%3Cpath d='M16 5l7 11-4 8h-6l-4-8z' fill='%231d8bf1' stroke='%23f59e0b' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5L4.5 13.5L8.2 19.5H15.8L19.5 13.5L12 2.5Z" stroke="#f59e0b" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M12 2.5V12.5" stroke="#f59e0b" stroke-width="1.6"/>
+            <circle cx="12" cy="13.5" r="2.2" fill="#1d8bf1"/>
+          </svg>
+        </div>
+        <div class="doc-meta" id="doc-meta-btn" title="إعدادات اللوحة">
+          <div class="doc-title" id="doc-title">تصميم بدون عنوان</div>
+          <div class="doc-sub" id="doc-dims">800 × 800 pt</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-undo" title="تراجع" aria-label="تراجع">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-redo" title="إعادة" aria-label="إعادة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 14l5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13"/>
+          </svg>
+        </button>
+        <button class="export-btn" id="btn-open-export">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          تصدير .AI
+        </button>
+      </div>
+    </header>
+
+    <!-- Workspace -->
+    <main class="workspace" id="workspace">
+      <div class="zoom-pill" id="zoom-fit-btn" title="ملاءمة الشاشة">
+        ملاءمة <span id="zoom-readout">100%</span>
+      </div>
+
+      <div class="tool-hint" id="tool-hint">اضغط على أي عنصر لتحديده وتحريكه</div>
+
+      <div class="canvas-stage" id="canvas-stage">
+        <div id="artboard-wrap">
+          <svg id="scene-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+          <svg id="overlay-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </div>
+
+      <!-- Right Tool Rail (RTL) -->
+      <aside class="tool-rail" aria-label="أدوات الرسم">
+        <button class="tool-btn active" data-tool="select" title="تحديد وتحريك">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l12.5 9.6-5.7 1.1 3.1 6-2.4 1.2-3.1-6-4.4 3.7V3z"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="node" title="تحرير نقاط بيزييه">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 17c3-9 13-9 16 0" stroke-linecap="round"/>
+            <line x1="4" y1="8" x2="10" y2="8" stroke-dasharray="2 2"/>
+            <line x1="14" y1="8" x2="20" y2="8" stroke-dasharray="2 2"/>
+            <circle cx="4" cy="8" r="1.8" fill="currentColor"/>
+            <circle cx="20" cy="8" r="1.8" fill="currentColor"/>
+            <rect x="9.5" y="14.5" width="5" height="5" fill="#1d8bf1" stroke="#fff" stroke-width="1.5"/>
+          </svg>
+        </button>
+        <button class="tool-btn" data-tool="pen" title="أداة القلم (Bézier)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+            <path d="M12 3l6.5 9.5L15 19H9l-3.5-6.5L12 3z"/>
+            <path d="M12 3v9"/>
+            <circle cx="12" cy="13" r="1.8" fill="currentColor"/>
+            <path d="M8 21h8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="tool-btn" data-tool="brush" title="رسم حر ناعم">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 3a2.8 2.8 0 0 1 3 3L11 16l-4 1 1-4L18 3z"/>
+            <path d="M4 20c2-1 3.5-1.5 5-1"/>
+          </svg>
+        </button>
+
+        <div class="tool-sep"></div>
+
+        <button class="tool-btn" data-tool="shape" id="btn-shape-tool" title="أشكال هندسية">
+          <svg id="active-shape-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="5" width="16" height="14" rx="2"/>
+          </svg>
+        </button>
+        <button class="tool-btn" data-tool="text" title="إضافة نص">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M5 6h14M12 6v13M9 19h6"/>
+          </svg>
+        </button>
+        <button class="tool-btn" data-tool="pan" title="تحريك اللوحة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 11V6a2 2 0 0 0-4 0v5"/>
+            <path d="M14 10V4a2 2 0 0 0-4 0v6"/>
+            <path d="M10 10.5V6a2 2 0 0 0-4 0v8"/>
+            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+          </svg>
+        </button>
+
+        <div class="tool-sep"></div>
+
+        <div class="swatch-pair" id="btn-quick-color" title="تعبئة وحدود">
+          <div class="swatch-stroke-mini" id="mini-stroke"></div>
+          <div class="swatch-fill-mini" id="mini-fill"></div>
+        </div>
+      </aside>
+
+      <!-- Shapes Popover -->
+      <div class="shape-popover hidden" id="shape-popover">
+        <button class="shape-opt active" data-shape="rect">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="14" rx="1"/></svg>
+          مستطيل
+        </button>
+        <button class="shape-opt" data-shape="roundrect">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="14" rx="5"/></svg>
+          مدور
+        </button>
+        <button class="shape-opt" data-shape="ellipse">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="8" ry="7"/></svg>
+          دائرة
+        </button>
+        <button class="shape-opt" data-shape="polygon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 3 20 8 20 16 12 21 4 16 4 8"/></svg>
+          مضلع
+        </button>
+        <button class="shape-opt" data-shape="star">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 3 14.9 8.8 21.3 9.7 16.6 14.2 17.7 20.6 12 17.5 6.3 20.6 7.4 14.2 2.7 9.7 9.1 8.8"/></svg>
+          نجمة
+        </button>
+        <button class="shape-opt" data-shape="line">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="20" x2="20" y2="4"/></svg>
+          خط
+        </button>
+      </div>
+
+      <!-- Contextual Quick Actions -->
+      <div class="context-bar hidden" id="context-bar"></div>
+    </main>
+
+    <!-- Bottom Dock -->
+    <nav class="bottom-dock" aria-label="لوحات التحكم">
+      <button class="dock-tab" data-sheet="color">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 3a4.5 4.5 0 0 0 0 9 4.5 4.5 0 0 1 0 9"/></svg>
+        الألوان
+      </button>
+      <button class="dock-tab" data-sheet="layers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+        الطبقات
+      </button>
+      <button class="dock-tab" data-sheet="props">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><circle cx="4" cy="12" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="20" cy="14" r="2"/></svg>
+        الخصائص
+      </button>
+      <button class="dock-tab" data-sheet="artboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="10" y1="4" x2="10" y2="20"/></svg>
+        اللوحة
+      </button>
+      <button class="dock-tab" data-sheet="file">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        ملف
+      </button>
+    </nav>
+  </div>
+
+  <!-- Slide-up Sheet Backdrop & Container -->
+  <div class="sheet-backdrop hidden" id="sheet-backdrop"></div>
+  <section class="bottom-sheet hidden" id="bottom-sheet" aria-modal="true" role="dialog">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h2 class="sheet-title" id="sheet-title">لوحة</h2>
+      <button class="icon-btn" id="sheet-close" aria-label="إغلاق">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="sheet-body"></div>
+  </section>
+
+  <!-- Hidden file input for SVG / project import -->
+  <input type="file" id="file-importer" accept=".svg,.json,.rassam,image/svg+xml" style="display:none" />
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="ai-exporter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
